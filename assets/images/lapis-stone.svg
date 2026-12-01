@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 20" width="220" height="200">
+  <!-- The Lapis stone: a polished pebble of lapis lazuli with pale calcite flecks.
+       Drawn from the CSS mark (.stone in resources/views/_theme.css, .lp-stone in the editor):
+       border-radius 52% 48% 44% 56% / 58% 50% 50% 42% on a 22×20 box, a radial gradient
+       #5d79dc → #1b2c74 (70%) centred at 36% 26%, three flecks of #dfe6ff. -->
+  <defs>
+    <radialGradient id="stone" gradientUnits="userSpaceOnUse" cx="7.92" cy="5.2" r="20.43">
+      <stop offset="0" stop-color="#5d79dc"/>
+      <stop offset="0.7" stop-color="#1b2c74"/>
+      <stop offset="1" stop-color="#1b2c74"/>
+    </radialGradient>
+  </defs>
+  <path d="M11.44 0A10.56 10 0 0 1 22 10A9.68 10 0 0 1 12.32 20A12.32 8.4 0 0 1 0 11.6A11.44 11.6 0 0 1 11.44 0Z" fill="url(#stone)"/>
+  <g fill="#dfe6ff">
+    <circle cx="6.6" cy="6.8" r="1"/>
+    <circle cx="14.52" cy="11.6" r="0.9"/>
+    <circle cx="10.56" cy="15.2" r="0.8"/>
+  </g>
+</svg>

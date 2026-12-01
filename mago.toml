@@ -1,0 +1,63 @@
+# Mago (https://mago.carthage.software) as Tempest uses it: Mago's default rules, without
+# the ones Tempest turns off (complexity metrics, a few style rules), Tempest's formatter,
+# every level fails, no baseline. The packages (lapis/cms and its plugins) run it at its
+# strictest; a site is application code and keeps to the defaults.
+#
+#   vendor/bin/mago fmt        vendor/bin/mago lint        vendor/bin/mago analyze
+
+php-version = "8.5"
+
+[source]
+paths = ["."]
+includes = ["vendor"]
+# Pages and components are templates: HTML with PHP in it, their variables ($cms, $page…)
+# injected by the views, no declare() (a component loses it). Rendering them checks them.
+# The Lapis packages' own tests and vendor are only there in a local path-repository checkout.
+excludes = ["storage", "public/assets", "assets/vendor", "pages", "components", "vendor/lapis/*/tests/**", "vendor/lapis/*/vendor/**"]
+
+# Tempest's own formatter settings (vendor/bin/mago fmt).
+[formatter]
+print-width = 180
+tab-width = 4
+use-tabs = false
+indent-heredoc = false
+space-after-logical-not-unary-prefix-operator = true
+null-type-hint = "question"
+space-before-arrow-function-parameter-list-parenthesis = true
+always-break-named-arguments-list = false
+preserve-breaking-member-access-chain = true
+preserve-breaking-argument-list = true
+preserve-breaking-array-like = true
+preserve-breaking-parameter-list = true
+preserve-breaking-attribute-list = true
+preserve-breaking-conditional-expression = true
+empty-line-after-opening-tag = false
+
+[linter]
+integrations = ["pest", "phpunit", "tempest"]
+# Every level fails, down to notes.
+minimum-fail-level = "Note"
+
+[linter.rules]
+ambiguous-constant-access = { enabled = false } # style only
+ambiguous-function-call = { enabled = false } # style only
+cyclomatic-complexity = { enabled = false } # off in Tempest
+excessive-parameter-list = { enabled = false } # off in Tempest
+function-name = { enabled = false } # style only
+halstead = { enabled = false } # off in Tempest
+kan-defect = { enabled = false } # off in Tempest
+literal-named-argument = { enabled = false } # off in Tempest
+method-name = { enabled = false } # style only
+missing-docs = { enabled = false } # style only
+no-assign-in-condition = { enabled = false } # off in Tempest
+no-boolean-flag-parameter = { enabled = false } # off in Tempest
+no-else-clause = { enabled = false } # off in Tempest
+no-error-control-operator = { enabled = false } # off in Tempest
+no-fully-qualified-global-class-like = { enabled = false } # style only
+no-fully-qualified-global-constant = { enabled = false } # style only
+no-fully-qualified-global-function = { enabled = false } # style only
+too-many-methods = { enabled = false } # off in Tempest
+too-many-properties = { enabled = false } # off in Tempest
+
+[analyzer]
+minimum-fail-level = "Note"

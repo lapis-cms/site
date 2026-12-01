@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Lint & analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, dom, intl, gd
+          coverage: none
+
+      - name: Composer
+        run: composer install --no-interaction --no-progress
+
+      - name: Mago format
+        run: vendor/bin/mago fmt --check
+
+      - name: Mago lint
+        run: vendor/bin/mago lint --reporting-format=github
+
+      - name: Mago analyze
+        run: vendor/bin/mago analyze --reporting-format=github

@@ -1,0 +1,7 @@
+/vendor/
+/storage/
+/public/assets/
+/public/uploads
+/assets/vendor/
+/.env
+/.tempest/
