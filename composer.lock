@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7fb9a93bae8231910cd380ac92b75996",
+    "content-hash": "d8a73adcff2f699d17c7dcdb7de43046",
     "packages": [
         {
             "name": "composer/semver",
@@ -1261,28 +1261,31 @@
         },
         {
             "name": "lapis/cms",
-            "version": "v1.3.0",
+            "version": "v1.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lapis-cms/cms.git",
-                "reference": "427f2cf2e29e6bc97607d5e1fcf52150f55132f0"
+                "reference": "96d64870b44f21918af18e693a55a2f26f6174f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/427f2cf2e29e6bc97607d5e1fcf52150f55132f0",
-                "reference": "427f2cf2e29e6bc97607d5e1fcf52150f55132f0",
+                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/96d64870b44f21918af18e693a55a2f26f6174f0",
+                "reference": "96d64870b44f21918af18e693a55a2f26f6174f0",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-pdo": "*",
-                "guzzlehttp/guzzle": "^7.9",
-                "guzzlehttp/psr7": "^2.7",
+                "guzzlehttp/guzzle": "^7.19.1",
+                "guzzlehttp/psr7": "^2.13.8",
                 "intervention/image": "^4.4",
                 "intervention/image-tempest": "^4.0",
                 "php": "^8.5",
-                "symfony/html-sanitizer": "^8.0",
-                "tempest/framework": "^3.21"
+                "symfony/html-sanitizer": "^8.2.2",
+                "tempest/framework": "^3.21@dev"
+            },
+            "conflict": {
+                "nette/php-generator": "<4.2.5"
             },
             "require-dev": {
                 "carthage-software/mago": "^1.62",
@@ -1331,8 +1334,8 @@
                 "issues": "https://github.com/lapis-cms/cms/issues",
                 "source": "https://github.com/lapis-cms/cms"
             },
-            "time": "2026-12-22T19:58:34+00:00",
-            "published-time": "2026-12-22T20:14:39+00:00"
+            "time": "2026-12-23T13:31:22+00:00",
+            "published-time": "2026-12-23T14:00:18+00:00"
         },
         {
             "name": "league/commonmark",
