@@ -13,6 +13,28 @@ function announce(text, delay = 0) {
     }, delay);
 }
 
+// Local playground. The template always shows the original default.
+const headline = document.querySelector('.example [role="textbox"]');
+if (headline) {
+    const original = headline.textContent;
+    const reset = document.querySelector('.example .reset');
+    reset.hidden = false;
+    reset.addEventListener('click', () => {
+        headline.textContent = original;
+        announce('Heading reset.');
+    });
+    headline.addEventListener('focus', () => window.getSelection()?.selectAllChildren(headline));
+    headline.addEventListener('keydown', event => {
+        if (event.isComposing || !['Enter', 'Escape'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'Escape') headline.textContent = original;
+        headline.blur();
+    });
+    headline.addEventListener('blur', () => {
+        headline.textContent = headline.textContent.replace(/\s+/g, ' ').trim() || original;
+    });
+}
+
 // ---------------------------------------------------------------- contents drawer (phones)
 
 const toggle = document.querySelector('.nav-toggle');
@@ -45,7 +67,7 @@ window.matchMedia('(min-width: 821px)').addEventListener('change', (event) => {
 
 // ---------------------------------------------------------------- copy buttons
 
-for (const pre of document.querySelectorAll('.prose pre')) {
+for (const pre of document.querySelectorAll('.prose pre, .terminal pre')) {
     const wrap = document.createElement('div');
     wrap.className = 'code-block';
     pre.before(wrap);
@@ -77,9 +99,8 @@ for (const pre of document.querySelectorAll('.prose pre')) {
 
 // ---------------------------------------------------------------- sideways scrolling
 
-// A wide code block, table (in its wrapper), or the home page's terminal scrolls sideways;
-// while it does, the keyboard can reach and scroll it.
-for (const box of document.querySelectorAll('.prose pre, .prose .table-wrap, .terminal pre')) {
+// Make wide code blocks and tables reachable by keyboard when they scroll sideways.
+for (const box of document.querySelectorAll('.prose pre, .prose .table-wrap')) {
     const label = box.matches('.table-wrap') ? 'Table, scrolls sideways' : null;
     const update = () => {
         if (box.scrollWidth > box.clientWidth) {

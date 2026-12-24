@@ -82,8 +82,6 @@
     --selected: #dfe3f3;
     /* the edge a code block fades to while it scrolls sideways */
     --code-fade: rgb(23 38 96 / .16);
-    /* the same, on the dark terminal of the home page (both themes) */
-    --terminal-fade: rgb(0 0 0 / .45);
     --font-sans: "Lapis Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --radius-sm: 8px;
@@ -308,18 +306,44 @@ li {
     }
 }
 
-.hero {
+.landing {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 72px);
+    padding-top: clamp(40px, 5.5vw, 80px);
+}
+
+body:has(.landing) :is(.bar-inner, .foot-inner) {
+    max-width: 1180px;
+}
+
+.demo-login {
+    font-size: 14px;
+    color: var(--lp-muted);
+    margin: 16px 0 0;
+}
+
+.hero,
+.quickstart {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: clamp(32px, 5vw, 72px);
     align-items: center;
+}
+
+.product-label {
+    margin: 0 0 18px;
+    color: var(--link);
+    text-transform: uppercase;
+    font: 700 13px/1.5 var(--font-sans);
+    letter-spacing: .12em;
 }
 
 .hero h1,
 .home.narrow h1 {
     margin: 0;
-    font-size: clamp(36px, 5.2vw, 60px);
-    line-height: 1.02;
+    font-size: clamp(36px, 5.1vw, 62px);
+    line-height: 1.06;
     font-weight: 700;
     letter-spacing: -.04em;
 }
@@ -340,65 +364,315 @@ li {
     margin-top: 32px;
 }
 
-.terminal {
-    margin: 0;
-    min-width: 0;
-    background: var(--lp-lapis-deep);
-    color: var(--lp-on-lapis);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 30px 80px -30px rgb(10 16 46 / .6);
+.hero .hero-actions {
+    gap: 12px;
+}
 
-    pre {
-        margin: 0;
-        padding: 26px 28px;
-        overflow-x: auto;
-        border-radius: inherit;
-        font: 400 14.5px/1.85 var(--font-mono);
-        /* the same scrolling shades as the docs' code blocks, on the terminal's own color */
-        background:
-            linear-gradient(to right, var(--lp-lapis-deep) 40%, transparent) left / 32px 100% no-repeat local,
-            linear-gradient(to left, var(--lp-lapis-deep) 40%, transparent) right / 32px 100% no-repeat local,
-            linear-gradient(to right, var(--terminal-fade), transparent) left / 14px 100% no-repeat scroll,
-            linear-gradient(to left, var(--terminal-fade), transparent) right / 14px 100% no-repeat scroll;
+.hero .button {
+    height: 48px;
+    gap: 12px;
+
+    span {
+        font: 500 20px/1 var(--font-sans);
     }
 
-    .prompt {
-        color: var(--lp-on-lapis-dim);
-        user-select: none;
-    }
+    &.secondary {
+        background: transparent;
+        color: var(--link);
+        border: 1px solid var(--lp-field-line);
 
-    .muted {
-        color: var(--lp-draft);
+        &:hover {
+            background: var(--selected);
+        }
     }
 }
 
-.facts {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--lp-line);
-    border-bottom: 1px solid var(--lp-line);
+/* Keep the client draft in the DOM while inspecting the template. */
+.example {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--lp-sheet);
+    box-shadow: 0 24px 54px -22px rgb(23 38 96 / .32), 0 0 0 1px var(--lp-line);
 
-    div {
+    fieldset {
+        margin: 12px;
+        padding: 4px;
+        border: 1px solid var(--lp-line);
+        border-radius: var(--radius-md);
+        background: var(--lp-sheet-2);
         display: grid;
-        gap: 6px;
-        padding: 24px 24px 24px 0;
+        grid-template-columns: repeat(2, 1fr);
+        min-width: 0;
+    }
 
-        & + div {
-            padding-left: 24px;
-            border-left: 1px solid var(--lp-line);
+    label {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        border-radius: 6px;
+        font: 700 14px/1.3 var(--font-sans);
+        cursor: pointer;
+        color: var(--lp-muted);
+
+        &:hover {
+            color: var(--lp-ink);
+        }
+
+        &:has(:checked) {
+            background: var(--lp-lapis);
+            color: var(--lp-on-lapis);
+            outline: 1px solid transparent;
+        }
+
+        &:has(:focus-visible) {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
         }
     }
 
-    strong {
+    #client-panel, #template-panel {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-height: 340px;
+        border-top: 1px solid var(--lp-line);
+    }
+
+    &:has(#client:checked) #template-panel,
+    &:has(#template:checked) #client-panel {
+        display: none;
+    }
+
+    #client-panel {
+        background: #fbf6ee;
+        color: #69351d;
+    }
+
+    .bake {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        align-items: center;
+        gap: 20px;
+        padding: 32px clamp(22px, 3vw, 40px);
+    }
+
+    small {
+        display: block;
+        margin-bottom: 18px;
+        font: 700 13px/1.2 var(--font-sans);
+    }
+
+    [role="textbox"] {
+        color: #36271a;
+        font: 500 clamp(24px, 3vw, 40px)/1.16 var(--font-sans);
+        letter-spacing: -.03em;
+        overflow-wrap: anywhere;
+        outline: 1px dashed #956f49;
+        outline-offset: 6px;
+        border-radius: 4px;
+        cursor: text;
+        min-height: 1.16em;
+
+        &:focus {
+            outline: 2px solid #23398c;
+            background: white;
+        }
+    }
+
+    .controls, #template-panel p {
+        margin: 0;
+        padding: 10px clamp(16px, 2vw, 28px);
+        font-size: 14px;
+        border-top: 1px solid #a17f5a;
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .reset {
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        color: #23398c;
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: .18em;
+        cursor: pointer;
+    }
+
+    #template-panel {
+        background: #172044;
+        color: #f1f3ff;
+    }
+
+    #template-panel p {
+        border-color: #ffffff33;
+        padding-block: 18px;
+    }
+
+    pre {
+        align-self: center;
+        overflow-wrap: anywhere;
+        min-width: 0;
+        margin: 0;
+        padding: 14px 22px 18px;
+        font: 400 clamp(13px, 1.3vw, 15px)/1.6 var(--font-mono);
+        white-space: pre-wrap;
+    }
+
+    code {
+        font: inherit;
+        color: #b6d5ff;
+    }
+
+    code span {
+        color: #f1f3ff;
+    }
+
+    code b {
+        font-weight: 400;
+        color: #ffce99;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.questions {
+    display: grid;
+    gap: 40px;
+    padding-top: 64px;
+    border-top: 1px solid var(--lp-line);
+
+    article {
+        display: grid;
+        align-content: start;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--lp-ink);
+        min-width: 0;
+    }
+
+    h2 {
+        margin: 0;
+        max-width: 22ch;
+        font: 500 clamp(32px, 4vw, 40px)/1.08 var(--font-sans);
+        letter-spacing: -.035em;
+        text-wrap: balance;
+    }
+
+    p {
+        margin: 0;
+        max-width: 45ch;
+        color: var(--lp-muted);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    a {
+        text-decoration-color: var(--lp-field-line);
+        &:hover { text-decoration-color: currentColor; }
+    }
+
+    code {
+        padding: 2px 4px;
+        border-radius: var(--radius-sm);
+        background: var(--lp-sheet-2);
+        color: var(--lp-ink);
+        font: .86em var(--font-mono);
+        overflow-wrap: anywhere;
+    }
+
+    .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin: 0;
+        padding: 16px 0 0;
+        border-top: 1px solid var(--lp-line);
+        color: var(--lp-muted);
+        font-size: 14px;
+        line-height: 1.5;
+        list-style: none;
+    }
+}
+
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+}
+
+@media (max-width: 60rem) {
+    .questions-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+.quickstart {
+    p {
+        margin: 12px 0 18px;
+        color: var(--lp-muted);
         font-size: 16px;
     }
 
-    span {
-        font-size: 14.5px;
-        line-height: 1.55;
-        color: var(--lp-muted);
+    a {
+        display: inline-block;
+        font-size: 15px;
+        font-weight: 700;
     }
+}
+
+.quickstart {
+    padding-bottom: clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--lp-line);
+
+    h2 {
+        margin: 0;
+        font-size: clamp(28px, 3vw, 36px);
+        letter-spacing: -.035em;
+    }
+
+    a:first-of-type { margin-right: 20px; }
+}
+
+.terminal {
+    min-width: 0;
+    padding: 16px;
+    background: var(--lp-lapis-deep);
+    color: var(--lp-on-lapis);
+    border-radius: var(--radius-lg);
+
+    .code-block {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        gap: 12px;
+    }
+
+    .copy {
+        position: static;
+        margin-left: auto;
+        opacity: 1;
+    }
+
+    pre {
+        margin: 0;
+        padding: 4px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 400 14.5px/1.85 var(--font-mono);
+    }
+
+    code { font: inherit; }
 }
 
 /* Balanced columns: a short group (Extending) goes under another instead of leaving a column nearly empty */
@@ -555,6 +829,15 @@ li {
 
 /* Prose from Markdown */
 .prose {
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 1.4em auto;
+        border: 1px solid var(--lp-line);
+        border-radius: var(--radius-md);
+    }
+
     & > :first-child {
         margin-top: 0;
     }
@@ -1433,29 +1716,13 @@ li {
 }
 
 @media (max-width: 820px) {
-    .hero {
+    .hero,
+    .quickstart {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* a smaller shadow: the wide blur showed as a hard-edged patch around the stacked terminal */
-    .terminal {
-        box-shadow: 0 18px 40px -22px rgb(10 16 46 / .5);
-    }
-
-    .facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        div {
-            &:nth-child(3) {
-                padding-left: 0;
-                border-left: 0;
-            }
-
-            &:nth-child(n+3) {
-                border-top: 1px solid var(--lp-line);
-            }
-        }
-    }
+    .landing { max-width: 650px; }
+    .hero h1 { font-size: clamp(38px, 8vw, 54px); }
 
     .docs {
         grid-template-columns: minmax(0, 1fr);
@@ -1587,20 +1854,26 @@ li {
     }
 }
 
+@media (max-width: 480px), (min-width: 821px) and (max-width: 920px) {
+    .hero .button {
+        font-size: 15px;
+        padding-inline: 12px;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 350px) {
+    .hero .button span { display: none; }
+}
+
 @media (max-width: 480px) {
-    .facts {
-        grid-template-columns: minmax(0, 1fr);
-
-        div {
-            &,
-            & + div {
-                padding-left: 0;
-                border-left: 0;
-            }
-
-            & + div {
-                border-top: 1px solid var(--lp-line);
-            }
+    .example {
+        fieldset { margin: 8px; }
+        label { font-size: 13px; }
+        #client-panel, #template-panel { min-height: 280px; }
+        pre {
+            padding-inline: 12px;
+            font-size: clamp(11px, 3.4vw, 14px);
         }
     }
 

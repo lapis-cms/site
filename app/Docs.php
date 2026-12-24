@@ -22,7 +22,7 @@ use Tempest\Highlight\CommonMark\HighlightExtension;
  * The Markdown files of the package's docs/ folder as pages: /docs/{slug}.
  * Where the folder is: LAPIS_DOCS_PATH in .env, by default the installed
  * package's own (vendor/lapis/cms/docs: the released package in production,
- * the path repository's symlink while developing).
+ * a sibling CMS checkout in the local environment when available).
  *
  * Each file starts with a small front matter block (title, section, order);
  * the navigation comes from it. Links between the files (`routing.md#loaders`)
@@ -58,6 +58,12 @@ final class Docs
     public function directory(): string
     {
         $path = (string) \Tempest\env('LAPIS_DOCS_PATH', default: '');
+        $checkout = dirname($this->paths->root) . '/packages/cms/docs';
+
+        if ($path === '' && \Tempest\env('ENVIRONMENT') === 'local' && is_file($checkout . '/introduction.md')) {
+            return $checkout;
+        }
+
         $path = $path === '' ? $this->paths->root . '/vendor/lapis/cms/docs' : $path;
 
         return rtrim(str_starts_with($path, '/') ? $path : $this->paths->root . '/' . $path, '/');
@@ -72,9 +78,12 @@ final class Docs
 
         $pages = [];
 
-        $files = glob($this->directory() . '/*.md');
+        // Include the site's hands-on guides alongside the installed CMS reference.
+        $guides = glob($this->paths->root . '/guides/*.md');
+        $reference = glob($this->directory() . '/*.md');
+        $files = array_merge($guides === false ? [] : $guides, $reference === false ? [] : $reference);
 
-        foreach ($files === false ? [] : $files as $file) {
+        foreach ($files as $file) {
             $slug = basename($file, '.md');
             [$meta] = self::split((string) file_get_contents($file));
             $pages[$slug] = [
@@ -163,6 +172,7 @@ final class Docs
         [, $markdown] = self::split((string) file_get_contents($pages[$slug]['file']));
         $markdown = (string) preg_replace('/\A\s*# [^\n]*\n/', '', $markdown);
         $base = $this->baseUri();
+        $markdown = (string) preg_replace('~(!\[[^\]]*\]\()images/([a-z0-9-]+\.webp)\)~', '${1}' . $base . '/docs/images/$2)', $markdown);
         $repository = rtrim((string) $this->settings->get('repository', ''), '/');
 
         $markdown = (string) preg_replace_callback(

@@ -6,30 +6,83 @@
 $nav = \Tempest\Container\get(\App\Docs::class)->navigation();
 unset($nav[\App\Docs::CONTRIBUTORS]);
 ?>
-<x-layout>
-    <main class="home" id="content" tabindex="-1">
+<x-layout title="Open-source PHP CMS for client websites">
+    <main class="home landing" id="content" tabindex="-1">
         <section class="hero">
             <div class="hero-text">
-                <x-block name="hero_title" tag="h1">Edit the site where it is.</x-block>
-                <x-block name="hero_lead" tag="p" class="lead">Lapis is a PHP CMS without an admin area. The files in pages/ are the routes; editors sign in and change text and images on the pages themselves, with drafts, history and a toolbar at the bottom edge.</x-block>
+                <p class="product-label">Open-source PHP CMS</p>
+                <x-block name="hero_title" tag="h1">For people who still enjoy building websites.</x-block>
+                <x-block name="hero_lead" tag="p" class="lead">Build with PHP, HTML and CSS. Choose what your clients can edit, then let them make changes right on the page. No frontend build step required.</x-block>
                 <div class="hero-actions">
-                    <a class="button" href="/docs/installation">Get started</a>
-                    <a class="quiet-link" href="/docs/introduction">Read the introduction →</a>
-                    <a class="quiet-link" href="/plugins">Browse plugins →</a>
+                    <a class="button" href="https://demo.lapis-cms.dev/">Try the demo <span aria-hidden="true">↗</span></a>
+                    <a class="button secondary" href="/docs/installation">Start a project <span aria-hidden="true">→</span></a>
                 </div>
+                <p class="demo-login">To edit the bakery site, use the <a href="https://demo.lapis-cms.dev/demo#t11">demo sign-in details</a>.</p>
             </div>
-            <figure class="terminal" aria-label="A new site in two commands">
-                <pre><code><span class="prompt">$</span> composer create-project lapis/app my-site
-<span class="prompt">$</span> cd my-site &amp;&amp; php -S localhost:8000 -t public/
-<span class="muted">→ http://localhost:8000/_lapis/login</span></code></pre>
+            <figure class="example" aria-label="Interactive Crumb Bakery example">
+                <fieldset>
+                    <legend class="visually-hidden">Example view</legend>
+                    <label><input class="visually-hidden" type="radio" name="view" id="client" aria-controls="client-panel" checked>Client view</label>
+                    <label><input class="visually-hidden" type="radio" name="view" id="template" aria-controls="template-panel">PHP template</label>
+                </fieldset>
+                <div id="client-panel">
+                    <div class="bake">
+                        <div>
+                            <small>Crumb Bakery</small>
+                            <div role="textbox" aria-label="Bakery headline" aria-describedby="edit-hint" contenteditable="plaintext-only">Bread that had time to grow</div>
+                        </div>
+                        <img :src="$cms->asset('images/loaf.svg')" width="420" height="360" alt="">
+                    </div>
+                    <div class="controls">
+                        <span id="edit-hint">Try editing the heading here.</span>
+                        <button class="reset" type="button" hidden>Reset</button>
+                    </div>
+                </div>
+                <div id="template-panel">
+                    <pre><code><span>&lt;x-block</span> name=<b>"hero_title"</b> tag=<b>"h1"</b><span>&gt;</span>
+  Bread that had time to grow
+<span>&lt;/x-block&gt;</span></code></pre>
+                    <p>This is the default heading in <code>pages/index.php</code>. Client edits leave the template intact.</p>
+                </div>
             </figure>
         </section>
 
-        <section class="facts" aria-label="What it is made of">
-            <div><strong>Files are routes</strong><span>pages/blog/[slug].php is /blog/anything, with loaders, forms and JSON in the same file.</span></div>
-            <div><strong>Editing on the page</strong><span>Blocks, lists and images in your own markup; drafts until published.</span></div>
-            <div><strong>SQLite, no build</strong><span>One database file, an import map instead of a bundler, plain PHP hosting.</span></div>
-            <div><strong>Built on Tempest</strong><span>Its container, router, views and console; your own PHP classes when you need them.</span></div>
+        <section class="questions" aria-label="Building a client site">
+            <div class="questions-grid">
+                <article>
+                    <h2>Where do my templates live?</h2>
+                    <x-block name="markup_answer" type="richtext"><p>In <a href="/docs/client-editable-html">your PHP and HTML files</a>. A file at <code>pages/about.php</code> serves <code>/about</code>.</p></x-block>
+                </article>
+                <article>
+                    <h2>What can clients touch?</h2>
+                    <x-block name="editing_answer" type="richtext"><p>You mark the blocks. Clients <a href="/docs/editor">edit in place</a>, preview drafts and restore earlier versions.</p></x-block>
+                </article>
+                <article>
+                    <h2>Can I move hosts?</h2>
+                    <x-block name="hosting_answer" type="richtext"><p>Yes. <code>./lapis backup</code> saves the database and uploads. <a href="/docs/deploy">Deploy your code</a> and restore them.</p></x-block>
+                </article>
+            </div>
+            <ul class="facts" aria-label="Project facts">
+                <li>PHP 8.5+</li>
+                <li>Composer</li>
+                <li>MIT</li>
+                <li>Built on Tempest</li>
+                <li>SQLite by default</li>
+                <li>Self-hosted</li>
+                <li>No frontend build step</li>
+            </ul>
+        </section>
+
+        <section class="quickstart">
+            <div>
+                <h2>Start with a working site.</h2>
+                <p>With PHP 8.5+ and Composer installed, run this command and follow the prompts to create your first admin account.</p>
+                <a class="quiet-link" href="/docs/installation">Installation guide →</a>
+                <a class="quiet-link" href="https://github.com/lapis-cms/app">Starter on GitHub ↗</a>
+            </div>
+            <div class="terminal">
+                <pre><code>composer create-project lapis/app my-site</code></pre>
+            </div>
         </section>
 
         <section class="topics" aria-label="Documentation">

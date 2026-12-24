@@ -13,7 +13,10 @@ return new LapisConfig(
     locale: 'en',
     settings: [
         'site_name' => new Text('Site name', default: 'Lapis'),
-        'site_description' => new Textarea('Default description', default: 'Lapis is a PHP CMS with file-based routing and in-place editing, built on Tempest.'),
+        'site_description' => new Textarea(
+            'Default description',
+            default: 'Build client sites with PHP, HTML and CSS. Lapis is an open-source, self-hosted CMS that lets clients edit text and images right on the page.',
+        ),
         'repository' => new Url(
             'Source repository',
             default: 'https://github.com/lapis-cms/cms',

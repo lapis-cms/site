@@ -24,7 +24,7 @@ $__repository = (string) $site->get('repository', '');
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
     <div class="bar-inner">
-        <a class="brand" href="/"><span class="stone" aria-hidden="true"></span>Lapis <span class="brand-sub">Docs</span></a>
+        <a class="brand" href="/"><span class="stone" aria-hidden="true"></span>Lapis <span class="brand-sub">CMS</span></a>
         <div class="search" role="search">
             <label class="visually-hidden" for="search-input">Search the documentation</label>
             <input id="search-input" class="search-input" type="search" role="combobox" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" aria-keyshortcuts="Control+K Meta+K">
@@ -44,7 +44,7 @@ $__repository = (string) $site->get('repository', '');
 <x-slot />
 <footer class="foot">
     <div class="foot-inner">
-        <x-block name="footer" global>Lapis is open source. This site is built with Lapis: its pages are the Markdown files in the package's docs folder.</x-block>
+        <x-block name="footer" global>Built with Lapis CMS, an open-source PHP project released under the MIT license.</x-block>
         <div class="foot-links">
             <a class="foot-source" href="/plugins">Plugins</a>
             <a :if="$__repository !== ''" class="foot-source" :href="$__repository">Source</a>
