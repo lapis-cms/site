@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d8a73adcff2f699d17c7dcdb7de43046",
+    "content-hash": "9f289b89461a44cca1fda0767267eaa4",
     "packages": [
         {
             "name": "composer/semver",
@@ -1261,16 +1261,16 @@
         },
         {
             "name": "lapis/cms",
-            "version": "v1.3.1",
+            "version": "v1.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lapis-cms/cms.git",
-                "reference": "96d64870b44f21918af18e693a55a2f26f6174f0"
+                "reference": "879758ac2b9f04bcef0b077c6b27e03e5e204e2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/96d64870b44f21918af18e693a55a2f26f6174f0",
-                "reference": "96d64870b44f21918af18e693a55a2f26f6174f0",
+                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/879758ac2b9f04bcef0b077c6b27e03e5e204e2e",
+                "reference": "879758ac2b9f04bcef0b077c6b27e03e5e204e2e",
                 "shasum": ""
             },
             "require": {
@@ -1334,8 +1334,8 @@
                 "issues": "https://github.com/lapis-cms/cms/issues",
                 "source": "https://github.com/lapis-cms/cms"
             },
-            "time": "2026-12-23T13:31:22+00:00",
-            "published-time": "2026-12-23T14:00:18+00:00"
+            "time": "2026-12-24T07:00:46+00:00",
+            "published-time": "2026-12-24T07:15:32+00:00"
         },
         {
             "name": "league/commonmark",
