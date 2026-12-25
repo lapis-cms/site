@@ -89,7 +89,7 @@ for (const pre of document.querySelectorAll('.prose pre, .terminal pre')) {
             getSelection().removeAllRanges();
             getSelection().addRange(range);
             button.textContent = 'Selected';
-            announce('The code is selected');
+            announce('Code selected. Use your device’s Copy command.');
         }
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => { button.textContent = 'Copy'; }, 1600);
@@ -290,7 +290,7 @@ function render(items, query, { error = false } = {}) {
 
     if (error) {
         empty.hidden = false;
-        empty.textContent = 'Search is temporarily unavailable.';
+        empty.textContent = 'Search is unavailable. Try again later or browse the documentation.';
         panel.hidden = false;
         input.setAttribute('aria-expanded', 'false');
         announce(empty.textContent, 200);
@@ -298,7 +298,7 @@ function render(items, query, { error = false } = {}) {
     }
 
     empty.hidden = items.length > 0;
-    empty.textContent = items.length === 0 ? `Nothing in the docs for "${query.trim()}".` : '';
+    empty.textContent = items.length === 0 ? `No results for "${query.trim()}". Try a shorter search.` : '';
     // After a pause in typing, not on every key.
     announce(items.length === 0 ? empty.textContent : `${items.length} result${items.length === 1 ? '' : 's'}, use the arrow keys`, 500);
 
@@ -404,7 +404,7 @@ document.addEventListener('click', async (event) => {
             getSelection().addRange(range);
         }
         button.textContent = 'Selected';
-        announce('The command is selected');
+        announce('Command selected. Use your device’s Copy command.');
     }
 
     button.dataset.resetTimer = String(setTimeout(() => { button.textContent = 'Copy'; }, 1600));

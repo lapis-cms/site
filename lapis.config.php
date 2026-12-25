@@ -20,12 +20,12 @@ return new LapisConfig(
         'repository' => new Url(
             'Source repository',
             default: 'https://github.com/lapis-cms/cms',
-            help: 'Links to files outside docs/ (the changelog, the examples) point here. Empty: shown as plain text.',
+            help: 'Enter the repository URL for links to the changelog and examples. Leave it blank to show plain text.',
         ),
         'plugins_repository' => new Url(
             'Plugin registry',
             default: 'https://github.com/lapis-cms/plugins',
-            help: 'Where plugins are submitted and listed. Empty: hides the submit links.',
+            help: 'Enter the plugin registry URL. Leave it blank to hide submission links.',
         ),
     ],
     pageTypes: ['page' => 'Page'],

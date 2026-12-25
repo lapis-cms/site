@@ -1,13 +1,13 @@
 ---
 title: Making content editable
-description: Take an ordinary HTML heading and a local photo and make both editable on the page itself.
+description: Let clients edit a heading and replace a photo. Preview the changes, publish them and restore a previous version.
 section: Getting started
 order: 40
 ---
 
 # Making content editable
 
-Make the heading and photo on the Crumb Bakery homepage editable while keeping your layout and CSS. If you already built the homepage, skip to [step 3](#3-swap-the-plain-html-for-blocks).
+Make the heading and photo on the Crumb Bakery homepage editable while keeping your layout and CSS. If you completed [Your first website](first-website.md), sign in and skip to [step 3](#3-swap-the-plain-html-for-blocks).
 
 ## 1. Start a site and sign in
 
@@ -46,7 +46,11 @@ Give every block a name that is unique on the page. Attributes such as `class` a
 
 ## 4. Edit it on the page
 
-Reload the home page while signed in and click the heading to type a new one. Drag a new photo onto the photo block to replace the picture and give it an alt text. Both changes start as drafts.
+1. Reload the homepage while signed in. Turn on editing.
+2. Select the heading and type a new one.
+3. Drag a new photo onto the existing one. Add a short description in the alt text field, for example “Three rye loaves on a cooling rack”.
+
+Both changes start as drafts. Visitors still see the published page.
 
 ## 5. Check the mobile view
 
@@ -58,6 +62,10 @@ Open **Drafts** to compare your changes with the live page. Click **Publish** in
 
 ## 7. Restore an earlier version
 
-Change the heading again and publish it a second time so you have two revisions to compare. Focus the heading and click **History**. For the photo the button is called **Earlier versions**. Expand an older revision, check what restoring it will change and click **Restore**. Restoring creates a draft, so preview it again and publish only when it looks right.
+1. Change the heading and publish it again. You now have two versions to compare.
+2. Select the heading and open **History**. For a photo, choose **Earlier versions**.
+3. Expand an older version and check the differences.
+4. Choose **Restore**. This creates a draft.
+5. Preview the draft and publish it when you are ready.
 
 For the full picture see [Editable content](blocks.md) and [The editor and users](editor.md).

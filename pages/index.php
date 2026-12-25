@@ -11,13 +11,13 @@ unset($nav[\App\Docs::CONTRIBUTORS]);
         <section class="hero">
             <div class="hero-text">
                 <p class="product-label">Open-source PHP CMS</p>
-                <x-block name="hero_title" tag="h1">For people who still enjoy building websites.</x-block>
-                <x-block name="hero_lead" tag="p" class="lead">Build with PHP, HTML and CSS. Choose what your clients can edit, then let them make changes right on the page. No frontend build step required.</x-block>
+                <x-block name="hero_title" tag="h1">Build websites your clients can edit.</x-block>
+                <x-block name="hero_lead" tag="p" class="lead">Write your templates in PHP, HTML and CSS. Choose which text and images clients can change directly on the page. You can skip the frontend build step.</x-block>
                 <div class="hero-actions">
                     <a class="button" href="https://demo.lapis-cms.dev/">Try the demo <span aria-hidden="true">↗</span></a>
                     <a class="button secondary" href="/docs/installation">Start a project <span aria-hidden="true">→</span></a>
                 </div>
-                <p class="demo-login">To edit the bakery site, use the <a href="https://demo.lapis-cms.dev/demo#t11">demo sign-in details</a>.</p>
+                <p class="demo-login">To edit the bakery site, use the <a href="https://demo.lapis-cms.dev/demo">demo sign-in details</a>.</p>
             </div>
             <figure class="example" aria-label="Interactive Crumb Bakery example">
                 <fieldset>
@@ -34,7 +34,7 @@ unset($nav[\App\Docs::CONTRIBUTORS]);
                         <img :src="$cms->asset('images/loaf.svg')" width="420" height="360" alt="">
                     </div>
                     <div class="controls">
-                        <span id="edit-hint">Try editing the heading here.</span>
+                        <span id="edit-hint">Select the bakery heading and type your own.</span>
                         <button class="reset" type="button" hidden>Reset</button>
                     </div>
                 </div>
@@ -42,7 +42,7 @@ unset($nav[\App\Docs::CONTRIBUTORS]);
                     <pre><code><span>&lt;x-block</span> name=<b>"hero_title"</b> tag=<b>"h1"</b><span>&gt;</span>
   Bread that had time to grow
 <span>&lt;/x-block&gt;</span></code></pre>
-                    <p>This is the default heading in <code>pages/index.php</code>. Client edits leave the template intact.</p>
+                    <p>This is the default heading in <code>pages/index.php</code>. When a client edits the heading, Lapis saves the new text separately.</p>
                 </div>
             </figure>
         </section>
@@ -50,16 +50,16 @@ unset($nav[\App\Docs::CONTRIBUTORS]);
         <section class="questions" aria-label="Building a client site">
             <div class="questions-grid">
                 <article>
-                    <h2>Where do my templates live?</h2>
-                    <x-block name="markup_answer" type="richtext"><p>In <a href="/docs/client-editable-html">your PHP and HTML files</a>. A file at <code>pages/about.php</code> serves <code>/about</code>.</p></x-block>
+                    <h2>Where do I put my templates?</h2>
+                    <x-block name="markup_answer" type="richtext"><p>Save your <a href="/docs/client-editable-html">PHP and HTML templates</a> in <code>pages/</code>. For example, <code>pages/about.php</code> creates the page at <code>/about</code>.</p></x-block>
                 </article>
                 <article>
-                    <h2>What can clients touch?</h2>
-                    <x-block name="editing_answer" type="richtext"><p>You mark the blocks. Clients <a href="/docs/editor">edit in place</a>, preview drafts and restore earlier versions.</p></x-block>
+                    <h2>What can clients edit?</h2>
+                    <x-block name="editing_answer" type="richtext"><p>You mark parts of the page as editable blocks. Clients can <a href="/docs/editor">edit those blocks</a>, preview drafts and restore earlier versions.</p></x-block>
                 </article>
                 <article>
-                    <h2>Can I move hosts?</h2>
-                    <x-block name="hosting_answer" type="richtext"><p>Yes. <code>./lapis backup</code> saves the database and uploads. <a href="/docs/deploy">Deploy your code</a> and restore them.</p></x-block>
+                    <h2>Can I switch web hosts?</h2>
+                    <x-block name="hosting_answer" type="richtext"><p>Yes. Run <code>./lapis backup</code> to save the database and uploads. Follow the <a href="/docs/recipes#move-production-to-a-new-host">steps to move your site</a>.</p></x-block>
                 </article>
             </div>
             <ul class="facts" aria-label="Project facts">
@@ -75,7 +75,7 @@ unset($nav[\App\Docs::CONTRIBUTORS]);
 
         <section class="quickstart">
             <div>
-                <h2>Start with a working site.</h2>
+                <h2>Create your first site</h2>
                 <p>With PHP 8.5+ and Composer installed, run this command and follow the prompts to create your first admin account.</p>
                 <a class="quiet-link" href="/docs/installation">Installation guide →</a>
                 <a class="quiet-link" href="https://github.com/lapis-cms/app">Starter on GitHub ↗</a>

@@ -14,8 +14,8 @@ use Tempest\Http\Responses\Ok;
 return #[Get] function (Docs $docs, $site) {
     $base = $docs->baseUri();
     $text = '# ' . $site->site_name . "\n\n> " . $site->site_description . "\n\n"
-        . "A Lapis site is a Composer project: `pages/` are the routes (Next.js style), `components/` are Tempest view components, editors change `<x-block>`s on the page itself. "
-        . "In a site, the same files are in `vendor/lapis/cms/docs/`, matching the installed version, and `./lapis` lists the console commands.\n\n"
+        . "A Lapis site is a Composer project. Files in `pages/` define routes. Store reusable Tempest views in `components/`. Use `<x-block>` to let editors change content on the page. "
+        . "For documentation matching your installed version, see `vendor/lapis/cms/docs/`. Run `./lapis` to list console commands.\n\n"
         . "The whole documentation in one file: [{$base}/llms-full.txt]({$base}/llms-full.txt)\n";
 
     foreach ($docs->navigation() as $section => $pages) {

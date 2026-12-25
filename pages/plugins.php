@@ -69,7 +69,7 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
         'repositoryUrl' => $plugins->repositoryUrl(),
         'extendsLabels' => Plugins::EXTENDS_LABELS,
         'title' => 'Plugins',
-        'description' => 'Official and community plugins for Lapis CMS: install with Composer, discovered automatically.',
+        'description' => 'Find official and community plugins for Lapis CMS and install them with Composer.',
     ];
 };
 ?>
@@ -77,7 +77,7 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
     <main class="home plugins-page" id="content" tabindex="-1">
         <section class="plugins-head">
             <x-block name="plugins_title" tag="h1">Plugins</x-block>
-            <x-block name="plugins_lead" tag="p" class="lead">Install a plugin with Composer and Lapis discovers it by itself. Browse official and community packages, or submit your own.</x-block>
+            <x-block name="plugins_lead" tag="p" class="lead">Choose a plugin and copy its install command. Run the command in your project folder. Lapis detects the plugin automatically.</x-block>
             <div class="hero-actions">
                 <?php if ($submitUrl !== ''): ?>
                     <a class="button" href="<?= htmlspecialchars($submitUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Submit a plugin</a>
@@ -113,14 +113,14 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
                     <?php if ($activeSource !== null): ?>
                         <input type="hidden" name="source" value="<?= htmlspecialchars($activeSource, ENT_QUOTES, 'UTF-8') ?>">
                     <?php endif; ?>
-                    <label class="visually-hidden" for="plugins-filter">Filter plugins</label>
+                    <label class="visually-hidden" for="plugins-filter">Search plugins</label>
                     <input
                         id="plugins-filter"
                         class="plugins-filter"
                         type="search"
                         name="q"
                         value="<?= htmlspecialchars($query, ENT_QUOTES, 'UTF-8') ?>"
-                        placeholder="Filter plugins…"
+                        placeholder="Search plugins…"
                         autocomplete="off"
                         spellcheck="false"
                     >
@@ -198,7 +198,7 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
                                         <a href="<?= htmlspecialchars($p['demo'], ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Demo</a>
                                     <?php endif; ?>
                                     <?php if ($p['downloads'] !== null && $p['downloads'] > 0): ?>
-                                        <span class="plugin-downloads"><?= htmlspecialchars(number_format($p['downloads']), ENT_QUOTES, 'UTF-8') ?> installs</span>
+                                        <span class="plugin-downloads"><?= htmlspecialchars(number_format($p['downloads']), ENT_QUOTES, 'UTF-8') ?> downloads</span>
                                     <?php endif; ?>
                                 </div>
                             </article>
@@ -217,7 +217,7 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
             </div>
         <?php else: ?>
             <div class="plugins-empty">
-                <p>The plugin directory could not be loaded right now.</p>
+                <p>We could not load the plugin directory. Try again later.</p>
                 <?php if ($repositoryUrl !== ''): ?>
                     <a class="quiet-link" href="<?= htmlspecialchars($repositoryUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Browse the registry on GitHub →</a>
                 <?php endif; ?>
@@ -226,10 +226,10 @@ $load = #[Get] function (Plugins $plugins, Cms $cms) {
 
         <section class="plugins-submit" aria-label="Submit a plugin">
             <h2>Share your plugin</h2>
-            <p>Publish your package on Packagist with a dependency on <code>lapis/cms</code>, then add a JSON manifest under <code>plugins/&lt;vendor&gt;/&lt;package&gt;.json</code>. Version, compatibility and download counts sync from Packagist every day.</p>
+            <p>Add <code>lapis/cms</code> as a dependency and publish your package on Packagist. Then use the submission form or open a pull request with a file at <code>plugins/&lt;vendor&gt;/&lt;package&gt;.json</code>. The directory updates versions, compatibility and download counts daily.</p>
             <div class="plugins-submit-actions">
                 <?php if ($submitUrl !== ''): ?>
-                    <a class="button" href="<?= htmlspecialchars($submitUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Submit via issue form</a>
+                    <a class="button" href="<?= htmlspecialchars($submitUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Open the submission form</a>
                 <?php endif; ?>
                 <?php if ($repositoryUrl !== ''): ?>
                     <a class="quiet-link" href="<?= htmlspecialchars($repositoryUrl, ENT_QUOTES, 'UTF-8') ?>" rel="noopener">Open a pull request →</a>
